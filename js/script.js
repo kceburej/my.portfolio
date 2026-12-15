@@ -113,66 +113,88 @@ function createSpeech(el, phrases) {
 }
 
 /* запускать, когда блок виден на экране */
-function speechOnVisible(section, speech) {
+function speechOnVisible(target, speech, threshold = 0.3) {
+  if (!target) return;
   new IntersectionObserver(entries => {
     entries.forEach(e => e.isIntersecting ? speech.start() : speech.stop());
-  }, { threshold: 0.8 }).observe(section);
+  }, { threshold }).observe(target);
 }
 
 /* блок 1: первый экран */
+const speechEl = document.getElementById('speech');
+
 speechOnVisible(
-  document.getElementById('hero'),
-  createSpeech(document.getElementById('speech'), [
-    'Привет! Меня зовут Коди! Моя хозяйка Катя сейчас занята работой над проетами, поэтому дала задание здесь всё тебе показать.',
+  speechEl,                      // следим за самой речью, а не за всем hero
+  createSpeech(speechEl, [
+    'Привет! Меня зовут Коди! Моя хозяйка Катя сейчас занята работой над проектами, поэтому дала задание здесь всё тебе показать.',
     'Катя занимается графическим и веб-дизайном. В этой сфере она уже 2 года. Давай начинать!'
-  ])
+  ]),
+  0.5
 );
 
 /* блок 2: проекты */
-speechOnVisible(
-  document.getElementById('projects'),
-  createSpeech(document.getElementById('speech2'), [
-    'Здесь вы можете посмотреть проекты, созданные Катей. Если захотите, я расскажу вам о них больше.'
-  ])
-);
+const speech2El = document.getElementById('speech2');
+speechOnVisible(speech2El, createSpeech(speech2El, [
+  'Здесь вы можете посмотреть проекты, созданные Катей. Если захотите, я расскажу вам о них больше.'
+  ]), 0.5);
 
 /* блок 3: обо мне */
-speechOnVisible(
-  document.getElementById('about'),
-  createSpeech(document.getElementById('speech3'), [
-    'Это Катя. Она любит порядок в сетке и аккуратные детали.',
-    'Работает в Figma, Photoshop и Illustrator, а вёрстку делает сама.',
-    'Хочешь увидеть, что получилось? Загляни в проекты.'
-  ])
-);
+const speech3El = document.getElementById('speech3');
+speechOnVisible(speech3El, createSpeech(speech3El, [
+  'Это Катя. Она любит порядок в сетке и аккуратные детали.Работает в Figma, Photoshop и Illustrator, а вёрстку делает сама. Хочешь увидеть, что получилось? Загляни в проекты.'
+]), 0.5);
 
 /* блок 4: образование */
 speechOnVisible(
   document.getElementById('education'),
   createSpeech(document.getElementById('speech4'), [
     'Вот образование Кати! Совсем скоро она будет дипломированным специалистом!',
-    'Параллельно она проходит курсы и учится на практике.'
   ])
 );
 
+/* блок 5: подвал */
+const speech5El = document.getElementById('speech5');
+speechOnVisible(speech5El, createSpeech(speech5El, [
+  'Понравилась экскурсия? Заполняйте форму, пишите интересующий вопрос и в скором времени я свяжусь с вами! Я всегда открыта к сотрудничеству и новым проектам.'
+]), 0.5);
+
 /* ---------- Форма ---------- */
 const form = document.getElementById('contactForm');
-const statusEl = document.getElementById('formStatus');
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  statusEl.textContent = 'Отправляю…';
+if (form) {
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const statusEl = document.getElementById('formStatus');
 
-  try {
-    const res = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
-    });
-    if (!res.ok) throw new Error();
-    form.reset();
-    statusEl.textContent = 'Спасибо! Я скоро свяжусь с тобой.';
-  } catch {
-    statusEl.textContent = 'Не получилось отправить. Попробуй ещё раз.';
-  }
-});
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    formData.append('access_key', '845d19af-f295-4505-9fb5-11cf1c7bb656');
+
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Отправляю…';
+    submitBtn.disabled = true;
+    statusEl.textContent = '';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: formData
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        statusEl.textContent = 'Спасибо! Я свяжусь с вами в ближайшее время.';
+        form.reset();
+      } else {
+        statusEl.textContent = 'Не получилось отправить. ' + (data.message || 'Попробуйте ещё раз.');
+      }
+    } catch (error) {
+      statusEl.textContent = 'Ошибка сети. Проверьте подключение.';
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+}

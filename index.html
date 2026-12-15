@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<!-- Комментарий разработчика между этими скобками в этой строке. Нужен для того, чтобы объяснить каждый элемент, атрибут и прочее в разметке самостоятельно -->
+<!-- Можно комментировать смысловыми блоками (например, весь head, весь header и т.д.)
+Выделенный текст можно закомментировать клавишами Ctrl+/ -->
+
+<head>
+	<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+	<title>Портфолио дизайнера</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="icon" href="img/favicon.svg" sizes="any" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="img/favicon.png" sizes="72x72">
+	<link href="img/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+</head>
+
+<body>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav brackets" id="nav">
+    <a href="#about">Обо мне</a>
+    <a href="#projects">Проекты</a>
+    <a href="#education">Образование</a>
+  </nav>
+
+  <a href="#top" class="logo">
+  <img src="img/logo.svg" alt="Название, логотип">
+</a>
+
+  <a href="#contact" class="btn-contact">Связаться со мной</a>
+
+  <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<main id="top">
+	<section class="hero" id="hero">
+  <div class="hero__mascot">
+    <img src="img/kodi.png" alt="Маскот Kodi машет рукой">
+  </div>
+
+  <div class="hero__speech">
+    <p class="speech" id="speech" aria-live="polite"></p>
+  </div>
+
+  <div class="hero__cards">
+    <a href="#projects" class="card">
+      <div class="card__img">
+        <img src="img/project-1.webp" alt="Превью проекта 1">
+      </div>
+      <h3 class="card__title">Шёлковый платок "Дыхание весны"</h3>
+      <p class="card__desc">Дизайн текстиля</p>
+    </a>
+
+    <a href="#projects" class="card">
+      <div class="card__img">
+        <img src="img/project-2.png" alt="Превью проекта 2">
+      </div>
+      <h3 class="card__title">Бренд "Осиль смолу"</h3>
+      <p class="card__desc">Айдентика студии эпоксидной смолы</p>
+    </a>
+  </div>
+</section>
+<section class="about" id="about">
+
+
+
+<script src="js/script.js"></script>
+</body>
+
+</html>

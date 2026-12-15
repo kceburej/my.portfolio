@@ -10,7 +10,7 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 	<title>Портфолио дизайнера</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..800&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
 	<link rel="icon" href="img/favicon.svg" sizes="any" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="img/favicon.png" sizes="72x72">
@@ -24,6 +24,7 @@
     <a href="#about">Обо мне</a>
     <a href="#projects">Проекты</a>
     <a href="#education">Образование</a>
+    <a href="#contact" class="nav-contact">Связаться со мной</a>
   </nav>
 
   <a href="#top" class="logo">
@@ -41,12 +42,13 @@
 
 <main id="top">
 	<section class="hero" id="hero">
-  <div class="hero__mascot">
-    <img src="img/kodi.png" alt="Маскот Kodi машет рукой">
+
+      <div class="hero__speech">
+    <p class="speech" id="speech" aria-live="polite"></p>
   </div>
 
-  <div class="hero__speech">
-    <p class="speech" id="speech" aria-live="polite"></p>
+  <div class="hero__mascot">
+    <img src="img/kodi.png" alt="Маскот Kodi машет рукой">
   </div>
 
   <div class="hero__cards">
@@ -68,8 +70,190 @@
   </div>
 </section>
 <section class="about" id="about">
+    <!-- Колонки 1–2: фото и описание -->
+  <div class="about__left">
+    <img class="about__photo" src="img/photo-about.jpg" alt="Катя, графический и веб-дизайнер">
+    <h2 class="about__name">Катя</h2>
+    <p class="about__text">
+      Графический и веб-дизайнер. Делаю сайты, интерфейсы и айдентику:
+      от идеи и схемы до готовой вёрстки. Люблю чистую сетку и аккуратные детали.
+    </p>
+  </div>
+
+  <!-- Колонки 3–4: опыт и программы -->
+  <div class="about__mid">
+    <ul class="about__facts">
+      <li><strong>2 года</strong> в графическом и веб-дизайне</li>
+      <li><strong>10+</strong> учебных и личных проектов</li>
+      <li><strong>Сертификат</strong> курса по UX/UI-дизайну</li>
+      <li><strong>Участие</strong> в конкурсах и хакатонах</li>
+    </ul>
+
+    <h3 class="about__subtitle">Программы</h3>
+    <ul class="skills">
+      <li class="skills__item"><img src="img/figma.png" alt="Figma" title="Figma"></li>
+      <li class="skills__item"><img src="img/photoshop.png" alt="Photoshop" title="Photoshop"></li>
+      <li class="skills__item"><img src="img/illustrator.png" alt="Illustrator" title="Illustrator"></li>
+      <li class="skills__item"><img src="img/indesign.png" alt="VS Code" title="VS Code"></li>
+      <li class="skills__item"><img src="img/tilda.png" alt="Tilda" title="Tilda"></li>
+      <li class="skills__item"><img src="img/ai.png" alt="After Effects" title="After Effects"></li>
+    </ul>
+  </div>
+
+  <!-- Колонки 5–6: речь и маскот -->
+  <div class="about__right">
+    <p class="speech speech--about" id="speech3" aria-live="polite"></p>
+     <div class="about__mascot">
+       <picture>
+         <source media="(max-width: 767px)" srcset="img/kodi-avatar.png">
+        <img src="img/kodi-about.png" alt="Маскот Kodi">
+  </picture>
+</div>
+  </div>
+</section>
+
+<section class="peek" id="projects">
+  <img class="peek__mascot" src="img/kodi-peek.png" alt="Маскот Kodi выглядывает из-за края">
+
+  <div class="peek__bubble">
+    <p class="speech speech--bubble" id="speech2" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="projects" id="projects-list">
+
+  <div class="projects__grid">
+    <a class="project" href="projects/project1.html">
+      <div class="project__img">
+        <img src="img/project-1.webp" alt="Превью проекта 1" loading="lazy">
+      </div>
+            <p class="project__desc">Дизайн текстиля</p>
+      <h3 class="project__title">Шёлковый платок «Дыхание весны»</h3>
+    </a>
+
+    <a class="project" href="projects/project2.html">
+      <div class="project__img">
+        <img src="img/project-2.png" alt="Превью проекта 2" loading="lazy">
+      </div>
+            <p class="project__desc">Айдентика студии эпоксидной смолы</p>
+      <h3 class="project__title">Бренд «Осиль смолу»</h3>
+    </a>
+
+    <a class="project" href="projects/project2.html">
+      <div class="project__img">
+        <img src="img/project3.png" alt="Превью проекта 2" loading="lazy">
+      </div>
+            <p class="project__desc">Айдентика для молодежного этнографического центра</p>
+      <h3 class="project__title">«Рауни»</h3>
+    </a>
+
+        <a class="project" href="projects/project2.html">
+      <div class="project__img">
+        <img src="img/project4.png" alt="Превью проекта 2" loading="lazy">
+      </div>
+      <p class="project__desc">Айдентика для магазина детских товаров</p>
+      <h3 class="project__title">Бренд «KOALA TOY»</h3>
+    </a>
+  </div>
+
+  <div class="projects__action">
+    <a href="#contact" class="btn-contact">Связаться со мной</a>
+  </div>
+</section>
+
+<section class="edu" id="education">
+
+  <div class="edu__main">
+    <h2 class="edu__label">Образование</h2>
+
+    <ul class="edu__list">
+      <li class="edu__item">
+        <div class="edu__info">
+          <h3 class="edu__title">Студентка направления «Веб-дизайн»</h3>
+          <p class="edu__place">КТМУ СПбГУПТД</p>
+        </div>
+        <p class="edu__meta edu__meta--date">2024 — 2027</p>
+      </li>
+
+      <li class="edu__item">
+        <div class="edu__info">
+          <h3 class="edu__title">Графический дизайн</h3>
+          <p class="edu__place">Институт дополнительного профессионального образования</p>
+        </div>
+        <p class="edu__meta">Завершено</p>
+      </li>
+
+      <li class="edu__item">
+        <div class="edu__info">
+          <h3 class="edu__title">Бренд с нуля</h3>
+          <p class="edu__place">Центр медиаискусств · информационно-образовательный модуль</p>
+        </div>
+        <p class="edu__meta">Завершено</p>
+      </li>
+    </ul>
+
+    <a class="edu__btn" href="#projects-list">Смотреть достижения</a>
+  </div>
+
+<aside class="edu__aside">
+  <p class="speech edu__speech" id="speech4" aria-live="polite"></p>
+
+  <picture class="edu__pic">
+    <source media="(max-width: 560px)" srcset="img/kodi-avatar.png">
+    <img class="edu__mascot" src="img/kodi-side.png"
+         alt="Маскот Kodi выглядывает из-за края">
+  </picture>
+</aside>
+
+</section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer__brand">
+    <a href="#top" class="footer__logo">
+      <img src="img/logo.svg" alt="Логотип Kodi">
+    </a>
+    <img class="footer__photo" src="img/photo.jpg" alt="Фото автора">
+  </div>
+
+     <div class="footer__text">
+  <p class="speech footer__speech" id="speech5" aria-live="polite"></p>
+</div>
 
 
+  <form class="form" id="contactForm" action="#" method="post">
+    <h2 class="form__title">Заполните форму</h2>
+
+    <label class="form__field">
+      <span class="visually-hidden">ФИО</span>
+      <input type="text" name="name" placeholder="ФИО" required autocomplete="name">
+    </label>
+
+    <label class="form__field">
+      <span class="visually-hidden">Номер телефона</span>
+      <input type="tel" name="phone" placeholder="Номер телефона" required autocomplete="tel">
+    </label>
+
+    <label class="form__field">
+      <span class="visually-hidden">Почта</span>
+      <input type="email" name="email" placeholder="Почта" required autocomplete="email">
+    </label>
+
+    <label class="form__field">
+      <span class="visually-hidden">Вопрос</span>
+      <textarea name="message" rows="3" placeholder="Ваш вопрос" required></textarea>
+    </label>
+
+    <label class="form__agree">
+      <input type="checkbox" name="agree" required>
+      <span>Согласен на обработку персональных данных</span>
+    </label>
+
+    <button type="submit" class="form__btn">Связаться</button>
+    <p class="form__status" id="formStatus" role="status"></p>
+  </form>
+</footer>
 
 <script src="js/script.js"></script>
 </body>

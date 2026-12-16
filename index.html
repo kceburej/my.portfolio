@@ -17,6 +17,8 @@
 	<link href="img/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
 </head>
 
+
+
 <body>
 
 <header class="site-header" id="siteHeader">
@@ -52,7 +54,7 @@
   </div>
 
   <div class="hero__cards">
-    <a href="#projects" class="card">
+    <a href="#projects-list" class="card">
       <div class="card__img">
         <img src="img/project-1.webp" alt="Превью проекта 1">
       </div>
@@ -60,7 +62,7 @@
       <p class="card__desc">Дизайн текстиля</p>
     </a>
 
-    <a href="#projects" class="card">
+    <a href="#projects-list" class="card">
       <div class="card__img">
         <img src="img/project-2.png" alt="Превью проекта 2">
       </div>
@@ -123,37 +125,45 @@
 <section class="projects" id="projects-list">
 
   <div class="projects__grid">
-    <a class="project" href="projects/project1.html">
-      <div class="project__img">
-        <img src="img/project-1.webp" alt="Превью проекта 1" loading="lazy">
-      </div>
-            <p class="project__desc">Дизайн текстиля</p>
-      <h3 class="project__title">Шёлковый платок «Дыхание весны»</h3>
-    </a>
+<a class="project"
+   href="https://www.behance.net/gallery/255987965/dizajn-shelkogo-platka-dyhanie-vesny"
+   target="_blank" rel="noopener noreferrer">
+  <div class="project__img">
+    <img src="img/project-1.webp" alt="Превью проекта 1" loading="lazy">
+  </div>
+  <p class="project__desc">Дизайн текстиля</p>
+  <h3 class="project__title">Шёлковый платок «Дыхание весны»</h3>
+</a>
 
-    <a class="project" href="projects/project2.html">
-      <div class="project__img">
-        <img src="img/project-2.png" alt="Превью проекта 2" loading="lazy">
-      </div>
-            <p class="project__desc">Айдентика студии эпоксидной смолы</p>
-      <h3 class="project__title">Бренд «Осиль смолу»</h3>
-    </a>
+<a class="project" href="https://www.behance.net/gallery/255658993/studija-epoksidnoj-smoly-osil-smolu"
+   data-project="smola">
+  <div class="project__img">
+    <img src="img/project-2.png" alt="Превью проекта «Осиль смолу»" loading="lazy">
+  </div>
+  <p class="project__desc">Айдентика студии эпоксидной смолы</p>
+  <h3 class="project__title">Бренд «Осиль смолу»</h3>
+</a>
 
-    <a class="project" href="projects/project2.html">
-      <div class="project__img">
-        <img src="img/project3.png" alt="Превью проекта 2" loading="lazy">
-      </div>
-            <p class="project__desc">Айдентика для молодежного этнографического центра</p>
-      <h3 class="project__title">«Рауни»</h3>
-    </a>
+<a class="project"
+   href="https://www.behance.net/gallery/246116147/firmennyj-stil-dlja-etnograficheskogo-centra-rauni"
+   target="_blank" rel="noopener noreferrer">
+  <div class="project__img">
+    <img src="img/project3.png" alt="Превью проекта «Рауни»" loading="lazy">
+  </div>
+  <p class="project__desc">Айдентика для молодёжного этнографического центра</p>
+  <h3 class="project__title">«Рауни»</h3>
+</a>
 
-        <a class="project" href="projects/project2.html">
-      <div class="project__img">
-        <img src="img/project4.png" alt="Превью проекта 2" loading="lazy">
-      </div>
-      <p class="project__desc">Айдентика для магазина детских товаров</p>
-      <h3 class="project__title">Бренд «KOALA TOY»</h3>
-    </a>
+<a class="project"
+   href="https://www.behance.net/gallery/246116449/firmennyj-stil-dlja-detskogo-magazina-Koala-Toy"
+   target="_blank" rel="noopener noreferrer">
+  <div class="project__img">
+    <img src="img/project4.png" alt="Превью проекта «KOALA TOY»" loading="lazy">
+  </div>
+  <p class="project__desc">Айдентика для магазина детских товаров</p>
+  <h3 class="project__title">Бренд «KOALA TOY»</h3>
+</a>
+
   </div>
 
   <div class="projects__action">
@@ -254,6 +264,41 @@
     <p class="form__status" id="formStatus" role="status"></p>
   </form>
 </footer>
+
+<dialog class="pm" id="modal-smola" aria-labelledby="pm-title-smola">
+  <div class="pm__inner">
+    <header class="pm__head">
+<h2 class="pm__title project__title" id="pm-title-smola">Бренд «Осиль смолу»</h2>
+      <button class="pm__close" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M10 10l12 12M22 10L10 22" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="pm__grid">
+      <img class="pm__img pm__img--main" src="img/smola-1.png" alt="Логотип «Осиль смолу»">
+
+      <div class="pm__text">
+        <p class="project__desc">Айдентика студии эпоксидной смолы</p>
+        <p>Это один из самых объёмных проектов Кати. Она с нуля создавала брендинг для студии эпоксидной смолы.  
+В процессе работы были разработаны: айдентика, полиграфия, фирменные носители, лендинг, оформление социальных сетей, сгенерированы фото. В итоге был собран брендбук , где Катя расписала правила использования фирменного стиля.</p>
+        <a class="pm__link"
+           href="https://www.behance.net/gallery/255658993/studija-epoksidnoj-smoly-osil-smolu"
+           target="_blank" rel="noopener noreferrer">Смотреть на Behance</a>
+      </div>
+
+      <div class="pm__mascot">
+        <img src="img/kodi-avatar.png" alt="Маскот Kodi">
+      </div>
+
+      <img class="pm__img pm__img--a" src="img/smola-2.png" alt="">
+      <img class="pm__img pm__img--b" src="img/smola-3.png" alt="">
+      <img class="pm__img pm__img--tall" src="img/smola-4.png" alt="">
+    </div>
+  </div>
+</dialog>
 
 <script src="js/script.js"></script>
 </body>

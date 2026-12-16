@@ -198,3 +198,19 @@ if (form) {
     }
   });
 }
+
+/* ---------- Поп-ап проектов ---------- */
+document.querySelectorAll('.project[data-project]').forEach((card) => {
+  card.addEventListener('click', (e) => {
+    const modal = document.getElementById('modal-' + card.dataset.project);
+    if (!modal) return;
+    e.preventDefault();
+    modal.showModal();
+    document.body.classList.add('is-locked');
+  });
+});
+
+document.querySelectorAll('.pm').forEach((modal) => {
+  modal.querySelector('.pm__close').addEventListener('click', () => modal.close());
+  modal.addEventListener('close', () => document.body.classList.remove('is-locked'));
+});
